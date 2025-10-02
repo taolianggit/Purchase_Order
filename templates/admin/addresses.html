@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Manage Addresses{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Addresses</h2>
+  <a class="btn btn-primary" href="{{ url_for('admin.create_address') }}">Add Address</a>
+</div>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Label</th>
+          <th>Type</th>
+          <th>Address</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for address in addresses %}
+        <tr>
+          <td>{{ address.label }}</td>
+          <td>{{ 'Ship To' if address.address_type == 'ship' else 'Bill To' }}</td>
+          <td>{{ address.address }}</td>
+          <td>{{ 'Active' if address.is_active else 'Inactive' }}</td>
+          <td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.edit_address', address_id=address.id) }}">Edit</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center py-4">No addresses configured.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

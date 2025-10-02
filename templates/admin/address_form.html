@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Address{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">{{ 'Edit' if address else 'New' }} Address</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">{{ form.label.label(class_='form-label') }}{{ form.label(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.address.label(class_='form-label') }}{{ form.address(class_='form-control', rows=3) }}</div>
+          <div class="mb-3">{{ form.address_type.label(class_='form-label') }}{{ form.address_type(class_='form-select') }}</div>
+          <div class="form-check form-switch mb-3">
+            {{ form.is_active(class_='form-check-input') }}
+            {{ form.is_active.label(class_='form-check-label') }}
+          </div>
+          <div class="d-grid"><button class="btn btn-primary" type="submit">Save</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

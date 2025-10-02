@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}New Purchase Order{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-10">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Create Purchase Order</h2>
+        <form method="post" id="po-form">
+          {{ form.hidden_tag() }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.vendor_id.label(class_='form-label') }}
+              {{ form.vendor_id(class_='form-select') }}
+            </div>
+            <div class="col-md-3">
+              {{ form.order_date.label(class_='form-label') }}
+              {{ form.order_date(class_='form-control') }}
+            </div>
+            <div class="col-md-3">
+              {{ form.payment_terms.label(class_='form-label') }}
+              {{ form.payment_terms(class_='form-control') }}
+            </div>
+            <div class="col-md-6">
+              {{ form.ship_to_id.label(class_='form-label') }}
+              {{ form.ship_to_id(class_='form-select') }}
+            </div>
+            <div class="col-md-6">
+              {{ form.bill_to_id.label(class_='form-label') }}
+              {{ form.bill_to_id(class_='form-select') }}
+            </div>
+            <div class="col-md-12">
+              {{ form.study_project.label(class_='form-label') }}
+              {{ form.study_project(class_='form-control') }}
+              <div class="form-help">{{ form.study_project.description }}</div>
+            </div>
+            <div class="col-12">
+              {{ form.notes.label(class_='form-label') }}
+              {{ form.notes(class_='form-control', rows=3) }}
+            </div>
+          </div>
+          <hr class="my-4">
+          <h4 class="mb-3">Items</h4>
+          <div id="items-container">
+            {% for item_form in form.items %}
+            <div class="row g-2 align-items-end mb-2 item-entry">
+              <div class="col-md-4">
+                {{ item_form.description.label(class_='form-label') }}
+                {{ item_form.description(class_='form-control') }}
+              </div>
+              <div class="col-md-2">
+                {{ item_form.uom.label(class_='form-label') }}
+                {{ item_form.uom(class_='form-control') }}
+              </div>
+              <div class="col-md-2">
+                {{ item_form.quantity.label(class_='form-label') }}
+                {{ item_form.quantity(class_='form-control') }}
+              </div>
+              <div class="col-md-2">
+                {{ item_form.unit_price.label(class_='form-label') }}
+                {{ item_form.unit_price(class_='form-control') }}
+              </div>
+              <div class="col-md-2">
+                {{ item_form.currency.label(class_='form-label') }}
+                {{ item_form.currency(class_='form-select') }}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <button class="btn btn-outline-secondary" type="button" id="add-item">Add Item</button>
+          <div class="d-grid mt-4">
+            {{ form.submit(class_='btn btn-primary btn-lg') }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const addBtn = document.getElementById('add-item');
+  const container = document.getElementById('items-container');
+  let index = {{ form.items|length }};
+
+  function createItemRow(idx) {
+    const template = `
+      <div class="row g-2 align-items-end mb-2 item-entry">
+        <div class="col-md-4">
+          <label class="form-label" for="items-${idx}-description">Item Description</label>
+          <input class="form-control" id="items-${idx}-description" name="items-${idx}-description" type="text">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="items-${idx}-uom">UOM</label>
+          <input class="form-control" id="items-${idx}-uom" name="items-${idx}-uom" type="text">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="items-${idx}-quantity">Quantity</label>
+          <input class="form-control" id="items-${idx}-quantity" name="items-${idx}-quantity" type="number" step="0.01" value="1">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="items-${idx}-unit_price">Unit Price</label>
+          <input class="form-control" id="items-${idx}-unit_price" name="items-${idx}-unit_price" type="number" step="0.01">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="items-${idx}-currency">Currency</label>
+          <select class="form-select" id="items-${idx}-currency" name="items-${idx}-currency">
+            {% for value, label in form.items.entries[0].form.currency.choices %}
+            <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>`;
+    return template;
+  }
+
+  addBtn?.addEventListener('click', function () {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = createItemRow(index);
+    container.appendChild(wrapper.firstElementChild);
+    index += 1;
+  });
+})();
+</script>
+{% endblock %}

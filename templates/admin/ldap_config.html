@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}LDAP Configuration{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">LDAP Configuration</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">{{ form.server_uri.label(class_='form-label') }}{{ form.server_uri(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.bind_dn.label(class_='form-label') }}{{ form.bind_dn(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.bind_password.label(class_='form-label') }}{{ form.bind_password(class_='form-control') }}<div class="form-help">Leave blank to keep existing password</div></div>
+          <div class="mb-3">{{ form.user_search_base.label(class_='form-label') }}{{ form.user_search_base(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.user_search_filter.label(class_='form-label') }}{{ form.user_search_filter(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.email_attribute.label(class_='form-label') }}{{ form.email_attribute(class_='form-control') }}</div>
+          <div class="d-grid">{{ form.submit(class_='btn btn-primary') }}</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

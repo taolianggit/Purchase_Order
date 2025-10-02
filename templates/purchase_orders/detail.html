@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Purchase Order {{ purchase_order.number }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-10">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Purchase Order {{ purchase_order.number }}</h2>
+      <a class="btn btn-outline-primary" href="{{ url_for('main.download_purchase_order', po_id=purchase_order.id) }}">Download PDF</a>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Details</div>
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-3">Vendor</dt>
+          <dd class="col-sm-9">{{ purchase_order.vendor.english_name }}</dd>
+          <dt class="col-sm-3">Order Date</dt>
+          <dd class="col-sm-9">{{ purchase_order.order_date.strftime('%Y-%m-%d') }}</dd>
+          <dt class="col-sm-3">Payment Terms</dt>
+          <dd class="col-sm-9">{{ purchase_order.payment_terms or '-' }}</dd>
+          <dt class="col-sm-3">Study Project</dt>
+          <dd class="col-sm-9">{{ purchase_order.study_project or '-' }}</dd>
+          <dt class="col-sm-3">Ship To</dt>
+          <dd class="col-sm-9">{{ purchase_order.ship_to.label if purchase_order.ship_to else '-' }}</dd>
+          <dt class="col-sm-3">Bill To</dt>
+          <dd class="col-sm-9">{{ purchase_order.bill_to.label if purchase_order.bill_to else '-' }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Items</div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>UOM</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Currency</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in purchase_order.items %}
+            <tr>
+              <td>{{ item.description }}</td>
+              <td>{{ item.uom or '-' }}</td>
+              <td>{{ '%.2f'|format(item.quantity) }}</td>
+              <td>{{ '%.2f'|format(item.unit_price) }}</td>
+              <td>{{ item.currency }}</td>
+              <td>{{ '%.2f'|format(item.total_price) }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td colspan="5" class="text-end"><strong>Total</strong></td>
+              <td><strong>{{ '%.2f'|format(purchase_order.total_amount) }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Notes</div>
+      <div class="card-body">
+        {{ purchase_order.notes or 'None' }}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Deletion Request</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('main.request_po_deletion', po_id=purchase_order.id) }}">
+          {{ deletion_form.hidden_tag() }}
+          <div class="mb-3">
+            {{ deletion_form.reason.label(class_='form-label') }}
+            {{ deletion_form.reason(class_='form-control', rows=3) }}
+          </div>
+          <button class="btn btn-outline-danger" type="submit">Submit Deletion Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
