@@ -1,0 +1,16 @@
+body {
+  background-color: #f5f6f8;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.table thead th {
+  background-color: #eef1f5;
+}
+
+.form-help {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
