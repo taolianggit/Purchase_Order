@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Purchase Orders</h2>
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-2">
+        <div class="col-md-2"><input class="form-control" name="po_number" placeholder="PO Number" required></div>
+        <div class="col-md-2"><input type="date" class="form-control" name="order_date" required></div>
+        <div class="col-md-3">
+          <select class="form-select" name="vendor_id" required>
+            <option value="">Vendor</option>
+            {% for v in vendors %}<option value="{{ v.id }}">{{ v.vendor_code }} - {{ v.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2"><input class="form-control" name="currency" value="CNY"></div>
+        <div class="col-md-3"><input class="form-control" name="quote_number" placeholder="Quote Number"></div>
+
+        <div class="col-md-6"><input class="form-control" name="ship_to" placeholder="Ship To"></div>
+        <div class="col-md-6"><input class="form-control" name="bill_to" placeholder="Bill To"></div>
+        <div class="col-md-4"><input class="form-control" name="bill_to_email" placeholder="Bill To Email"></div>
+        <div class="col-md-8"><input class="form-control" name="comments" placeholder="Comments"></div>
+      </div>
+
+      <hr>
+      <h5>Items</h5>
+      <div id="items">
+        <div class="row g-2 item-row mb-2">
+          <div class="col-md-1"><input class="form-control" name="item_quantity[]" type="number" step="0.01" value="1"></div>
+          <div class="col-md-1"><input class="form-control" name="item_uom[]" value="EA"></div>
+          <div class="col-md-4"><input class="form-control" name="item_description[]" placeholder="Description"></div>
+          <div class="col-md-2"><input class="form-control" name="item_catalog[]" placeholder="Catalog #"></div>
+          <div class="col-md-2"><input class="form-control" name="item_price[]" type="number" step="0.01" placeholder="Price"></div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="addItemRow()">Add Item Row</button>
+      <button class="btn btn-primary">Create Purchase Order</button>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped table-sm">
+  <tr><th>PO#</th><th>Date</th><th>Vendor</th><th>Total</th><th>Actions</th></tr>
+  {% for po in purchase_orders %}
+  <tr>
+    <td>{{ po.po_number }}</td>
+    <td>{{ po.order_date }}</td>
+    <td>{{ po.vendor.name }}</td>
+    <td>{{ po.total_amount }} {{ po.currency }}</td>
+    <td>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('purchase_order_pdf', po_id=po.id) }}">PDF</a>
+      <form method="post" action="{{ url_for('purchase_order_send', po_id=po.id) }}" class="d-inline">
+        <input name="recipient" class="form-control form-control-sm d-inline" style="width:220px" placeholder="recipient@domain.com">
+        <button class="btn btn-outline-success btn-sm">Send</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<script>
+function addItemRow() {
+  const container = document.getElementById('items');
+  const row = document.createElement('div');
+  row.className = 'row g-2 item-row mb-2';
+  row.innerHTML = `
+    <div class="col-md-1"><input class="form-control" name="item_quantity[]" type="number" step="0.01" value="1"></div>
+    <div class="col-md-1"><input class="form-control" name="item_uom[]" value="EA"></div>
+    <div class="col-md-4"><input class="form-control" name="item_description[]" placeholder="Description"></div>
+    <div class="col-md-2"><input class="form-control" name="item_catalog[]" placeholder="Catalog #"></div>
+    <div class="col-md-2"><input class="form-control" name="item_price[]" type="number" step="0.01" placeholder="Price"></div>`;
+  container.appendChild(row);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vendor Management</h2>
+<form method="post" class="row g-2 mb-4">
+  <div class="col-md-3"><input class="form-control" name="name" placeholder="Vendor Name" required></div>
+  <div class="col-md-2"><input class="form-control" name="vendor_code" placeholder="Vendor Code" required></div>
+  <div class="col-md-2"><input class="form-control" name="email" placeholder="Email"></div>
+  <div class="col-md-2"><input class="form-control" name="phone" placeholder="Phone"></div>
+  <div class="col-md-3"><input class="form-control" name="payment_terms" placeholder="Payment Terms"></div>
+  <div class="col-md-2"><input class="form-control" name="tax_id" placeholder="Tax ID"></div>
+  <div class="col-md-8"><input class="form-control" name="address" placeholder="Address"></div>
+  <div class="col-md-2"><button class="btn btn-primary">Add Vendor</button></div>
+</form>
+<table class="table table-striped table-sm">
+  <tr><th>Code</th><th>Name</th><th>Email</th><th>Phone</th><th>Terms</th><th>Tax ID</th></tr>
+  {% for v in vendors %}
+  <tr><td>{{ v.vendor_code }}</td><td>{{ v.name }}</td><td>{{ v.email }}</td><td>{{ v.phone }}</td><td>{{ v.payment_terms }}</td><td>{{ v.tax_id }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
